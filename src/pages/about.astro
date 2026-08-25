@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About — Florian Dendorfer"
+  description="About Florian Dendorfer, senior software engineer based in Switzerland."
+>
+  <div class="section">
+    <a href="/" class="page-back">← Home</a>
+    <h2 class="section-label">About</h2>
+
+    <div class="about-layout">
+
+      <div class="about-photo-col">
+        <div class="about-photo"></div>
+        <div class="about-photo-caption">Placeholder · Switzerland</div>
+      </div>
+
+      <div class="about-content">
+        <div class="about-name">Florian Dendorfer</div>
+        <div class="about-role">Senior Software Engineer</div>
+
+        <div class="about-bio">
+          <p>Placeholder bio paragraph. I build software for the web. I care about code that is easy to follow and hard to break — small surface area, clear boundaries, things that hold up when reality gets complicated.</p>
+          <p>Currently at jls digital ag in Switzerland. Before that, agency and product work across different industries and scales. Placeholder detail about what you care about outside of work, or how you like to work.</p>
+        </div>
+
+        <div class="about-links">
+          <div class="about-link-row">
+            <span class="about-link-key">Location</span>
+            <span class="about-link-val">Switzerland</span>
+          </div>
+          <div class="about-link-row">
+            <span class="about-link-key">GitHub</span>
+            <a class="about-link-val" href="https://github.com/fdendorfer" target="_blank" rel="noopener">github.com/fdendorfer</a>
+          </div>
+          <div class="about-link-row">
+            <span class="about-link-key">Email</span>
+            <a class="about-link-val" href="mailto:placeholder@example.com">placeholder@example.com</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</BaseLayout>

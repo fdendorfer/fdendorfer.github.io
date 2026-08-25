@@ -1,111 +1,122 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro'
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<style>
-	.cards {
-		margin-top: 40px;
-		display: grid;
-		gap: 40px;
-		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-		width: 100%;
-	}
+<BaseLayout title="Florian Dendorfer" description="Senior software engineer based in Switzerland.">
+  <!-- Banner -->
+  <div class="banner"></div>
 
-	.card {
-		align-items: center;
-		aspect-ratio: 1;
-		border-radius: 32px;
-		box-shadow: 0px 4px 10px rgba(var(--color-shadow), 0.25);
-		display: inline-flex;
-		justify-content: center;
-		transition: 0.4s;
-		text-align: center;
-		position: relative;
-		overflow: hidden;
-	}
-	.card::after {
-		content: '';
-		background: green;
-		opacity: 0.9;
-		top: 0;
-		left: 0;
-		bottom: 0;
-		right: 0;
-		position: absolute;
-	}
-	.card:hover {
-		box-shadow: 0px 4px 10px rgba(var(--color-shadow), 0.5);
-	}
-	.card:hover::after {
-		filter: brightness(0.15);
-		transition: inherit;
-	}
+  <!-- Featured work -->
+  <div class="section">
+    <h2 class="section-label">Selected Work</h2>
+    <div class="featured-grid">
+      <div class="card card-lowa">
+        <div class="card-bg"></div>
+        <div class="card-overlay"></div>
+        <div class="card-label">
+          <span class="card-name">LOWA 360</span>
+          <span class="card-sub">3D Shoe Configurator · 2023</span>
+        </div>
+      </div>
+      <div class="card card-shagrou">
+        <div class="card-bg"></div>
+        <div class="card-overlay"></div>
+        <div class="card-label">
+          <span class="card-name">Shagrou</span>
+          <span class="card-sub">Marketplace Platform · 2022</span>
+        </div>
+      </div>
+      <div class="card card-shortk">
+        <div class="card-bg"></div>
+        <div class="card-overlay"></div>
+        <div class="card-label">
+          <span class="card-name">Shortk</span>
+          <span class="card-sub">URL Shortener · 2022</span>
+        </div>
+      </div>
+      <div class="card card-timemgr">
+        <div class="card-bg"></div>
+        <div class="card-overlay"></div>
+        <div class="card-label">
+          <span class="card-name">Time Manager</span>
+          <span class="card-sub">Productivity App · 2021</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
-	.card span {
-		font-weight: 900;
-		font-size: 40px;
-		color: #000000aa;
-		line-height: 1;
-		background: none;
-		z-index: 1;
-		transition: filter 0.4s ease;
-	}
-	.card:hover span {
-		width: 100%;
-		filter: brightness(2.5);
-		-webkit-text-fill-color: transparent;
-	}
+  <!-- Git activity -->
+  <div class="section">
+    <h2 class="section-label">Activity</h2>
+    <div class="git-graph">
+      <div class="git-grid" id="git-grid"></div>
+      <div class="git-legend">
+        <span class="git-legend-label">Less</span>
+        <div class="git-legend-cells" id="git-legend-cells"></div>
+        <span class="git-legend-label">More</span>
+      </div>
+    </div>
+  </div>
 
-	.lowa::after {
-		background: center / cover url('/projects/lowa-square.png') no-repeat;
-	}
-	.lowa:hover span {
-		background: center / cover url('/projects/lowa-square.png') no-repeat;
-		-webkit-background-clip: text;
-	}
+  <!-- Experience -->
+  <div class="section">
+    <h2 class="section-label">Experience</h2>
+    <ul class="exp-list">
+      <li class="exp-item">
+        <div>
+          <h3 class="exp-company">jls digital ag</h3>
+          <h4 class="exp-role">Senior Software Engineer</h4>
+          <div class="exp-desc">Placeholder description of the role and what you work on day to day.</div>
+        </div>
+        <div class="exp-dates">2022 – present</div>
+      </li>
+      <li class="exp-item">
+        <div>
+          <h3 class="exp-company">Placeholder Company</h3>
+          <h4 class="exp-role">Software Engineer</h4>
+          <div class="exp-desc">Placeholder description of the role and what you worked on.</div>
+        </div>
+        <div class="exp-dates">2020 – 2022</div>
+      </li>
+      <li class="exp-item">
+        <div>
+          <h3 class="exp-company">Placeholder Company</h3>
+          <h4 class="exp-role">Junior Software Engineer</h4>
+          <div class="exp-desc">Placeholder description of the role and what you worked on.</div>
+        </div>
+        <div class="exp-dates">2018 – 2020</div>
+      </li>
+    </ul>
+  </div>
 
-	.shagrou::after {
-		background: center / cover url('/projects/lowa-square.png') no-repeat;
-	}
-	.shagrou:hover span {
-		background: center / cover url('/projects/lowa-square.png') no-repeat;
-		-webkit-background-clip: text;
-	}
-
-	.shortk::after {
-		background: center / cover url('/projects/lowa-square.png') no-repeat;
-	}
-	.shortk:hover span {
-		background: center / cover url('/projects/lowa-square.png') no-repeat;
-		-webkit-background-clip: text;
-	}
-
-	.time-manager::after {
-		background: center / cover url('/projects/lowa-square.png') no-repeat;
-	}
-	.time-manager:hover span {
-		background: center / cover url('/projects/lowa-square.png') no-repeat;
-		-webkit-background-clip: text;
-	}
-</style>
-
-<BaseLayout title="Florian Dendorfer" description="Welcome to my personal homepage">
-	<section>
-		<p class="subtitle">Welcome to my Personal Homepage:<br />Focusing on Substance Over Style</p>
-
-		<!-- Hero image -->
-		<img class="hero" src="/placeholder-hero.png" alt="Hero Image" />
-
-		<p class="text">
-			This is just a small website I made to try out Astro and test myself a little. Don't judge the design, everything
-			was made in one night.<br /><br />Below you can find some of my previous work and info about me
-		</p>
-
-		<div class="cards">
-			<div class="card lowa"><span>LOWA 360</span></div>
-			<div class="card shagrou"><span>Shagrou</span></div>
-			<div class="card shortk"><span>Shortk</span></div>
-			<div class="card time-manager"><span>Time Manager</span></div>
-		</div>
-	</section>
+  <script is:inline>
+    (function buildGitGraph() {
+      var grid = document.getElementById('git-grid');
+      var weeks = 52;
+      for (var w = 0; w < weeks; w++) {
+        var weekActive = Math.random() > 0.25;
+        for (var d = 0; d < 7; d++) {
+          var cell = document.createElement('div');
+          cell.className = 'git-cell';
+          var level = 0;
+          if (weekActive && d < 5) {
+            var r = Math.random();
+            level = r < 0.15 ? 0 : r < 0.35 ? 1 : r < 0.6 ? 2 : r < 0.82 ? 3 : 4;
+          } else {
+            level = Math.random() < 0.08 ? 1 : 0;
+          }
+          cell.setAttribute('data-level', String(level));
+          grid.appendChild(cell);
+        }
+      }
+      var legend = document.getElementById('git-legend-cells');
+      [0, 1, 2, 3, 4].forEach(function (l) {
+        var c = document.createElement('div');
+        c.className = 'git-legend-cell';
+        c.setAttribute('data-level', String(l));
+        c.style.opacity = ['0.07', '0.18', '0.38', '0.62', '0.85'][l];
+        legend.appendChild(c);
+      });
+    })();
+  </script>
 </BaseLayout>
