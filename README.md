@@ -5,3 +5,18 @@ This will become my personal homepage. It will be a static site created with [As
 ## Figma
 
 <https://www.figma.com/file/wlm8aO0HLLZkET3iDPrpkE/Personal-Homepage?t=VXhXAzfoNBmNUQlu-6>
+
+## Activity graph
+
+The Activity section shows one merged contribution graph from GitHub, gitlab.com and any self-hosted GitLab instances. The data is collected locally, because the private instances aren't reachable from CI.
+
+1. Copy `scripts/activity.config.example.json` to `scripts/activity.config.json` (git-ignored) and list your sources.
+   - `github`: uses the GraphQL contribution calendar. `"tokenCommand": "gh auth token"` works if the GitHub CLI is signed in.
+   - `gitlab`: needs a personal access token with the `read_user` scope (`read_api` also works). Pushes count their commits, every other event counts as one.
+   - Tokens come from `tokenEnv` (an environment variable) or `tokenCommand` (any command that prints the token, e.g. `security find-generic-password -s <name> -w` for the macOS Keychain).
+2. Run `pnpm activity` (or `pnpm activity --dry-run` to only print totals).
+3. Commit `src/data/activity.json` and push. The site rebuilds with the new graph.
+
+Only dates and daily counts are written to `src/data/activity.json`. Hosts, repository names and commit messages stay on your machine.
+
+If a self-hosted instance uses an internal certificate authority, run with `NODE_EXTRA_CA_CERTS=/path/to/ca.pem pnpm activity`.
