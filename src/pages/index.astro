@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../lib/projects';
 ---
 
 <BaseLayout title="Florian Dendorfer" description="Senior software engineer based in Switzerland.">
@@ -8,40 +9,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <!-- Featured work -->
   <div class="section">
-    <h2 class="section-label">Selected Work</h2>
+    <h2 class="section-label">My Work</h2>
     <div class="featured-grid">
-      <div class="card card-lowa">
-        <div class="card-bg"></div>
-        <div class="card-overlay"></div>
-        <div class="card-label">
-          <span class="card-name">LOWA 360</span>
-          <span class="card-sub">3D Shoe Configurator · 2023</span>
-        </div>
-      </div>
-      <div class="card card-shagrou">
-        <div class="card-bg"></div>
-        <div class="card-overlay"></div>
-        <div class="card-label">
-          <span class="card-name">Shagrou</span>
-          <span class="card-sub">Marketplace Platform · 2022</span>
-        </div>
-      </div>
-      <div class="card card-shortk">
-        <div class="card-bg"></div>
-        <div class="card-overlay"></div>
-        <div class="card-label">
-          <span class="card-name">Shortk</span>
-          <span class="card-sub">URL Shortener · 2022</span>
-        </div>
-      </div>
-      <div class="card card-timemgr">
-        <div class="card-bg"></div>
-        <div class="card-overlay"></div>
-        <div class="card-label">
-          <span class="card-name">Time Manager</span>
-          <span class="card-sub">Productivity App · 2021</span>
-        </div>
-      </div>
+      {projects.map((p) => (
+        <a class="card" href={p.url}>
+          <div class="card-bg" style={`background: ${p.frontmatter.color}`}></div>
+          <div class="card-overlay"></div>
+          <div class="card-label">
+            <span class="card-name">{p.frontmatter.title}</span>
+            <span class="card-sub">{p.frontmatter.tagline} · {p.frontmatter.tech}</span>
+          </div>
+        </a>
+      ))}
     </div>
   </div>
 

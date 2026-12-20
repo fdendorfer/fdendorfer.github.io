@@ -1,30 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-interface ProjectFrontmatter {
-	title: string;
-	pubDate: string;
-}
-
-const modules = import.meta.glob<{ frontmatter: ProjectFrontmatter; url: string }>(
-	'./projects/*.{md,mdx}',
-	{ eager: true },
-);
-const posts = Object.values(modules).sort(
-	(a, b) => new Date(b.frontmatter.pubDate).valueOf() - new Date(a.frontmatter.pubDate).valueOf(),
-);
+import { projects } from '../lib/projects';
 ---
 
 <BaseLayout title="Projects | Florian Dendorfer">
 	<section class="section">
+		<h2 class="section-label">Projects</h2>
 		<ul>
 			{
-				posts.map((post) => (
+				projects.map((p) => (
 					<li>
-						<time datetime={post.frontmatter.pubDate}>
-							{new Date(post.frontmatter.pubDate).toISOString().substring(0, 10)}
-						</time>
-						<a href={post.url}>{post.frontmatter.title}</a>
+						<a class="t-heading" href={p.url}>{p.frontmatter.title}</a>
+						<p class="t-subheading">{p.frontmatter.description}</p>
 					</li>
 				))
 			}
