@@ -101,8 +101,8 @@ async function collectGitHub(source, token) {
 	return counts;
 }
 
-// GitLab (gitlab.com or self-hosted): your own events. A push counts its commits,
-// every other event (merge request, issue, comment, ...) counts as one.
+// GitLab (gitlab.com or self-hosted): your own events, one each, like GitLab's profile
+// calendar. Counting commits per push inflates days with rebases and new branches.
 async function collectGitLab(source, token) {
 	const base = source.url.replace(/\/$/, '');
 	const counts = new Map();
@@ -116,8 +116,7 @@ async function collectGitLab(source, token) {
 			: await getJson(url, { Authorization: `Bearer ${token}` });
 		for (const e of body) {
 			const day = dayOf(e.created_at);
-			const n = e.action_name?.startsWith('pushed') ? Math.max(1, e.push_data?.commit_count ?? 1) : 1;
-			counts.set(day, (counts.get(day) ?? 0) + n);
+			counts.set(day, (counts.get(day) ?? 0) + 1);
 		}
 		page = headers.get('x-next-page') || '';
 	}
