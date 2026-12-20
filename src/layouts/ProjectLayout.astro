@@ -1,0 +1,17 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={`${frontmatter.title} | Florian Dendorfer`} description={frontmatter.description}>
+  <article class="section">
+    <a href="/" class="page-back">← Home</a>
+    <h1 class="t-display">{frontmatter.title}</h1>
+    <p class="t-subheading">{frontmatter.tagline} · {frontmatter.tech}</p>
+    <div class="t-body project-body">
+      <slot />
+    </div>
+    <a class="t-action" href={frontmatter.repo} target="_blank" rel="noopener">View on GitHub →</a>
+  </article>
+</BaseLayout>

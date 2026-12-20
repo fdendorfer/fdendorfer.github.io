@@ -1,21 +1,20 @@
 ---
-// Use Astro.glob() to fetch all posts, and then sort them by date.
-const posts = (await Astro.glob('./projects/*.{md,mdx}')).sort(
-	(a, b) => new Date(b.frontmatter.pubDate).valueOf() - new Date(a.frontmatter.pubDate).valueOf(),
-)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { projects } from '../lib/projects';
 ---
 
-<section>
-	<ul>
-		{
-			posts.map((post) => (
-				<li>
-					<time datetime={post.frontmatter.pubDate}>
-						{new Date(post.frontmatter.pubDate).toISOString().substring(0, 10)}
-					</time>
-					<a href={post.url}>{post.frontmatter.title}</a>
-				</li>
-			))
-		}
-	</ul>
-</section>
+<BaseLayout title="Projects | Florian Dendorfer">
+	<section class="section">
+		<h2 class="section-label">Projects</h2>
+		<ul>
+			{
+				projects.map((p) => (
+					<li>
+						<a class="t-heading" href={p.url}>{p.frontmatter.title}</a>
+						<p class="t-subheading">{p.frontmatter.description}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</BaseLayout>
