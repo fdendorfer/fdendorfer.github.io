@@ -5,7 +5,7 @@ tagline: 'Barcode scanner PWA'
 description: "Scan a barcode, see a company's red flags, decide in seconds."
 tech: 'TypeScript'
 repo: 'https://github.com/fdendorfer/open-conscious-spender'
-order: 2
+order: 1
 color: 'linear-gradient(150deg, #1f3a2c 0%, #2f7a54 60%, #34c07a 100%)'
 ---
 
