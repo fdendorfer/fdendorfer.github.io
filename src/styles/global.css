@@ -144,9 +144,7 @@ header {
 
 /* ── Sections ───────────────────────────────────────── */
 .section {
-  padding-bottom: 52px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 52px;
+  margin-bottom: 64px;
 }
 
 .section:last-child {
@@ -155,12 +153,12 @@ header {
 }
 
 .section-label {
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.04em;
   color: var(--dim);
   font-weight: 300;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
   text-align: center;
 }
 
@@ -191,11 +189,13 @@ header {
 .featured-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 26px;
+  max-width: 656px;
+  margin: 0 auto;
 }
 
 .card {
-  aspect-ratio: 16/10;
+  aspect-ratio: 1/1;
   position: relative;
   overflow: hidden;
   cursor: pointer;
@@ -688,3 +688,6 @@ footer {
 .project-body { margin: 24px 0 32px; max-width: 64ch; }
 .project-body p + p { margin-top: 1em; }
 a.card { display: block; color: inherit; }
+
+.git-graph, .exp-list { background: var(--card-outline); padding: 32px; border-radius: 4px; }
+.exp-placeholder { opacity: 0.5; }

@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../lib/projects';
+import Hero from '../components/Hero.astro';
+
+// Activity data comes in step 3; until then the graph renders empty, never random.
+const activity: number[] = Array(52 * 7).fill(0);
 ---
 
 <BaseLayout title="Florian Dendorfer" description="Senior software engineer based in Switzerland.">
-  <!-- Banner -->
-  <div class="banner"></div>
+  <Hero />
 
   <!-- Featured work -->
   <div class="section">
@@ -28,10 +31,14 @@ import { projects } from '../lib/projects';
   <div class="section">
     <h2 class="section-label">Activity</h2>
     <div class="git-graph">
-      <div class="git-grid" id="git-grid"></div>
-      <div class="git-legend">
+      <div class="git-grid">
+        {activity.map((level) => <div class="git-cell" data-level={level}></div>)}
+      </div>
+      <div class="git-legend" aria-hidden="true">
         <span class="git-legend-label">Less</span>
-        <div class="git-legend-cells" id="git-legend-cells"></div>
+        <div class="git-legend-cells">
+          {[0, 1, 2, 3, 4].map((l) => <div class="git-cell" data-level={l}></div>)}
+        </div>
         <span class="git-legend-label">More</span>
       </div>
     </div>
@@ -40,62 +47,19 @@ import { projects } from '../lib/projects';
   <!-- Experience -->
   <div class="section">
     <h2 class="section-label">Experience</h2>
+    <!-- Filled from LinkedIn in step 3 -->
     <ul class="exp-list">
-      <li class="exp-item">
-        <div>
-          <h3 class="exp-company">jls digital ag</h3>
-          <h4 class="exp-role">Senior Software Engineer</h4>
-          <div class="exp-desc">Placeholder description of the role and what you work on day to day.</div>
-        </div>
-        <div class="exp-dates">2022 – present</div>
-      </li>
-      <li class="exp-item">
-        <div>
-          <h3 class="exp-company">Placeholder Company</h3>
-          <h4 class="exp-role">Software Engineer</h4>
-          <div class="exp-desc">Placeholder description of the role and what you worked on.</div>
-        </div>
-        <div class="exp-dates">2020 – 2022</div>
-      </li>
-      <li class="exp-item">
-        <div>
-          <h3 class="exp-company">Placeholder Company</h3>
-          <h4 class="exp-role">Junior Software Engineer</h4>
-          <div class="exp-desc">Placeholder description of the role and what you worked on.</div>
-        </div>
-        <div class="exp-dates">2018 – 2020</div>
-      </li>
+      {[1, 2, 3].map(() => (
+        <li class="exp-item exp-placeholder">
+          <div>
+            <h3 class="exp-company">Company</h3>
+            <h4 class="exp-role">Role</h4>
+            <div class="exp-desc">Description follows.</div>
+          </div>
+          <div class="exp-dates">Year to year</div>
+        </li>
+      ))}
     </ul>
   </div>
 
-  <script is:inline>
-    (function buildGitGraph() {
-      var grid = document.getElementById('git-grid');
-      var weeks = 52;
-      for (var w = 0; w < weeks; w++) {
-        var weekActive = Math.random() > 0.25;
-        for (var d = 0; d < 7; d++) {
-          var cell = document.createElement('div');
-          cell.className = 'git-cell';
-          var level = 0;
-          if (weekActive && d < 5) {
-            var r = Math.random();
-            level = r < 0.15 ? 0 : r < 0.35 ? 1 : r < 0.6 ? 2 : r < 0.82 ? 3 : 4;
-          } else {
-            level = Math.random() < 0.08 ? 1 : 0;
-          }
-          cell.setAttribute('data-level', String(level));
-          grid.appendChild(cell);
-        }
-      }
-      var legend = document.getElementById('git-legend-cells');
-      [0, 1, 2, 3, 4].forEach(function (l) {
-        var c = document.createElement('div');
-        c.className = 'git-legend-cell';
-        c.setAttribute('data-level', String(l));
-        c.style.opacity = ['0.07', '0.18', '0.38', '0.62', '0.85'][l];
-        legend.appendChild(c);
-      });
-    })();
-  </script>
 </BaseLayout>
