@@ -11,7 +11,7 @@
 //
 // Needs Node 18+ (built-in fetch). No dependencies.
 
-import { execSync } from 'node:child_process';
+import { execSync, execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -47,6 +47,24 @@ function resolveToken(source) {
 		return execSync(source.tokenCommand, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();
 	}
 	throw new Error('set tokenEnv or tokenCommand');
+}
+
+// Node's fetch can't use SOCKS proxies, so these requests go through curl
+function getJsonViaSocks(url, headers, proxy) {
+	const headerLines = Object.entries({ Accept: 'application/json', ...headers }).map(([k, v]) => `${k}: ${v}`).join('\n');
+	const out = execFileSync('/usr/bin/curl', ['-sS', '--fail', '-D', '-', '--proxy', `socks5h://${proxy}`, '-H', '@-', url], {
+		input: headerLines,
+		encoding: 'utf8',
+		maxBuffer: 64 * 1024 * 1024,
+		env: { ...process.env, CURL_SSL_BACKEND: 'secure-transport' },
+	});
+	const split = out.indexOf('\r\n\r\n');
+	const responseHeaders = new Headers();
+	for (const line of out.slice(0, split).split('\r\n').slice(1)) {
+		const i = line.indexOf(':');
+		if (i > 0) responseHeaders.append(line.slice(0, i).trim(), line.slice(i + 1).trim());
+	}
+	return { body: JSON.parse(out.slice(split + 4)), headers: responseHeaders };
 }
 
 async function getJson(url, headers, init = {}) {
@@ -93,7 +111,9 @@ async function collectGitLab(source, token) {
 	let page = '1';
 	while (page) {
 		const url = `${base}/api/v4/events?after=${after}&before=${before}&per_page=100&page=${page}`;
-		const { body, headers } = await getJson(url, { 'PRIVATE-TOKEN': token });
+		const { body, headers } = source.socksProxy
+			? getJsonViaSocks(url, { Authorization: `Bearer ${token}` }, source.socksProxy)
+			: await getJson(url, { Authorization: `Bearer ${token}` });
 		for (const e of body) {
 			const day = dayOf(e.created_at);
 			const n = e.action_name?.startsWith('pushed') ? Math.max(1, e.push_data?.commit_count ?? 1) : 1;
