@@ -48,9 +48,12 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="wrap">
       <Header />
-      <slot />
+      <main id="main">
+        <slot />
+      </main>
       <footer>
         <a class="footer-link" href="https://github.com/fdendorfer" target="_blank" rel="noopener">GitHub</a>
         <a class="footer-link" href="https://www.linkedin.com/in/florian-dendorfer" target="_blank" rel="noopener">LinkedIn</a>
@@ -58,12 +61,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
       </footer>
     </div>
     <script is:inline>
+      function syncThemeButton() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.querySelectorAll('[aria-label="Dark mode"]').forEach(function (b) { b.setAttribute('aria-pressed', String(dark)); });
+      }
       function toggleTheme() {
         var root = document.documentElement;
         var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         try { localStorage.setItem('theme', next); } catch (e) {}
+        syncThemeButton();
       }
+      syncThemeButton();
     </script>
   </body>
 </html>
