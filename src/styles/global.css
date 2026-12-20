@@ -389,7 +389,6 @@ header {
   font-size: 12px;
   color: var(--dim);
   line-height: 1.7;
-  font-style: italic;
   max-width: 520px;
 }
 
@@ -690,4 +689,3 @@ footer {
 a.card { display: block; color: inherit; }
 
 .git-graph, .exp-list { background: var(--card-outline); padding: 32px; border-radius: 4px; }
-.exp-placeholder { opacity: 0.5; }

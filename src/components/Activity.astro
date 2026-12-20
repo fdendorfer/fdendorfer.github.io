@@ -1,0 +1,62 @@
+---
+import data from '../data/activity.json';
+
+// Build 53 weeks (Monday first) ending with the week of `data.to`, or today if no data yet.
+const days: Record<string, number> = data.days ?? {};
+const end = data.to ? new Date(`${data.to}T00:00:00Z`) : new Date();
+const endDow = (end.getUTCDay() + 6) % 7; // 0 = Monday
+const start = new Date(end.getTime() - (52 * 7 + endDow) * 86400000);
+
+// Level thresholds from the quartiles of active days, so one huge day doesn't flatten the rest
+const counts = Object.values(days).filter((n) => n > 0).sort((a, b) => a - b);
+const q = (p: number) => counts[Math.min(counts.length - 1, Math.floor(p * counts.length))] ?? 0;
+const t = [q(0.25), q(0.5), q(0.75)];
+const level = (n: number) => (n <= 0 ? 0 : n <= t[0] ? 1 : n <= t[1] ? 2 : n <= t[2] ? 3 : 4);
+
+const cells: { date: string; count: number; level: number; future: boolean }[] = [];
+for (let d = new Date(start); cells.length < 53 * 7; d = new Date(d.getTime() + 86400000)) {
+	const date = d.toISOString().slice(0, 10);
+	const count = days[date] ?? 0;
+	cells.push({ date, count, level: level(count), future: d > end });
+}
+
+const total = data.total ?? 0;
+const updated = data.generatedAt
+	? new Date(data.generatedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+	: null;
+---
+
+<div class="git-graph">
+	<div class="git-scroll">
+		<div class="git-grid" role="img" aria-label={`${total} contributions in the last year across GitHub and GitLab`}>
+			{cells.map((c) => (
+				<div
+					class="git-cell"
+					data-level={c.level}
+					data-future={c.future || undefined}
+					title={c.future ? undefined : `${c.count} contribution${c.count === 1 ? '' : 's'} on ${c.date}`}
+				></div>
+			))}
+		</div>
+	</div>
+	<div class="git-legend">
+		<span class="git-legend-label">
+			{updated ? `${total} contributions in the last year · GitHub and GitLab · updated ${updated}` : 'No activity data yet'}
+		</span>
+		<span class="git-legend-scale" aria-hidden="true">
+			<span class="git-legend-label">Less</span>
+			{[0, 1, 2, 3, 4].map((l) => <span class="git-cell" data-level={l}></span>)}
+			<span class="git-legend-label">More</span>
+		</span>
+	</div>
+</div>
+
+<style>
+	.git-scroll { overflow-x: auto; padding-bottom: 4px; }
+	.git-grid { min-width: 0; width: max-content; margin: 0 auto; }
+	.git-legend { justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+	.git-legend-scale { display: flex; align-items: center; gap: 3px; }
+	.git-legend-scale .git-legend-label { margin: 0 4px; }
+	.git-cell[data-future] { visibility: hidden; }
+	.git-legend-scale .git-cell { display: inline-block; }
+</style>
