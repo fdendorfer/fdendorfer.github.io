@@ -13,6 +13,8 @@ The Activity section shows one merged contribution graph from GitHub, gitlab.com
 1. Copy `scripts/activity.config.example.json` to `scripts/activity.config.json` (git-ignored) and list your sources.
    - `github`: uses the GraphQL contribution calendar. `"tokenCommand": "gh auth token"` works if the GitHub CLI is signed in.
    - `gitlab`: needs a personal access token with the `read_user` scope (`read_api` also works). Pushes count their commits, every other event counts as one.
+   - `"tokenCommand": "glab config get token --host <host>"` reuses a glab login (personal or OAuth token).
+   - `"socksProxy": "127.0.0.1:18080"` on a GitLab source sends its requests through a SOCKS5 tunnel via curl.
    - Tokens come from `tokenEnv` (an environment variable) or `tokenCommand` (any command that prints the token, e.g. `security find-generic-password -s <name> -w` for the macOS Keychain).
 2. Run `pnpm activity` (or `pnpm activity --dry-run` to only print totals).
 3. Commit `src/data/activity.json` and push. The site rebuilds with the new graph.
