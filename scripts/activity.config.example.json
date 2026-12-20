@@ -1,0 +1,23 @@
+{
+	"timeZone": "Europe/Zurich",
+	"days": 365,
+	"sources": [
+		{
+			"type": "github",
+			"label": "GitHub",
+			"tokenCommand": "gh auth token"
+		},
+		{
+			"type": "gitlab",
+			"label": "gitlab.com",
+			"url": "https://gitlab.com",
+			"tokenEnv": "GITLAB_TOKEN"
+		},
+		{
+			"type": "gitlab",
+			"label": "Customer A",
+			"url": "https://gitlab.customer-a.example",
+			"tokenCommand": "security find-generic-password -s activity-customer-a -w"
+		}
+	]
+}

@@ -2,9 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../lib/projects';
 import Hero from '../components/Hero.astro';
+import Activity from '../components/Activity.astro';
+import { experience } from '../data/experience';
 
-// Activity data comes in step 3; until then the graph renders empty, never random.
-const activity: number[] = Array(52 * 7).fill(0);
+const fmt = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
 ---
 
 <BaseLayout title="Florian Dendorfer" description="Senior software engineer based in Switzerland.">
@@ -30,33 +33,23 @@ const activity: number[] = Array(52 * 7).fill(0);
   <!-- Git activity -->
   <div class="section">
     <h2 class="section-label">Activity</h2>
-    <div class="git-graph">
-      <div class="git-grid">
-        {activity.map((level) => <div class="git-cell" data-level={level}></div>)}
-      </div>
-      <div class="git-legend" aria-hidden="true">
-        <span class="git-legend-label">Less</span>
-        <div class="git-legend-cells">
-          {[0, 1, 2, 3, 4].map((l) => <div class="git-cell" data-level={l}></div>)}
-        </div>
-        <span class="git-legend-label">More</span>
-      </div>
-    </div>
+    <Activity />
   </div>
 
   <!-- Experience -->
   <div class="section">
     <h2 class="section-label">Experience</h2>
-    <!-- Filled from LinkedIn in step 3 -->
     <ul class="exp-list">
-      {[1, 2, 3].map(() => (
-        <li class="exp-item exp-placeholder">
+      {experience.map((p) => (
+        <li class="exp-item">
           <div>
-            <h3 class="exp-company">Company</h3>
-            <h4 class="exp-role">Role</h4>
-            <div class="exp-desc">Description follows.</div>
+            <h3 class="exp-company">{p.company}</h3>
+            <h4 class="exp-role">{p.role} · {p.location}</h4>
+            <div class="exp-desc">{p.skills}</div>
           </div>
-          <div class="exp-dates">Year to year</div>
+          <div class="exp-dates">
+            <time datetime={p.start}>{fmt(p.start)}</time> – {p.end ? <time datetime={p.end}>{fmt(p.end)}</time> : 'present'}
+          </div>
         </li>
       ))}
     </ul>
