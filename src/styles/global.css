@@ -23,7 +23,7 @@
   :root:not([data-theme="light"]) {
     --bg:           #161614;
     --fg:           #E8E8E3;
-    --dim:          #585854;
+    --dim:          #8E8D88;
     --rule:         #252521;
     --border:       #38382F;
     --card-outline: rgba(255,255,255,0.05);
@@ -33,7 +33,7 @@
 :root[data-theme="dark"] {
   --bg:           #161614;
   --fg:           #E8E8E3;
-  --dim:          #585854;
+  --dim:          #8E8D88;
   --rule:         #252521;
   --border:       #38382F;
   --card-outline: rgba(255,255,255,0.05);
